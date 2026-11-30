@@ -35,7 +35,7 @@ string J(string s) {
  }
  return r+"\"";
 }
-string N(double v) { return formatFloat(v,"",0,17); }
+string N(double v) { return formatFloat(v,"e",0,17); }
 string Strings(array<string>@ v) {
  string s="["; for(uint i=0;i<v.length();i++) { if(i>0)s+=","; s+=J(v[i]); }
  return s+"]";

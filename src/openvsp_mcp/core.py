@@ -98,7 +98,7 @@ def _write_script(
                 f"if(abs(GetParmVal({pid})-{value})>1e-9*(1+abs({value}))) "
                 '{ Print("PARAMETER_ERROR: requested value did not take effect"); return 10; }'
             ),
-            f'Print("PARAMETER_VALUE_{index}:"+formatFloat(GetParmVal({pid}),"",0,17));',
+            f'Print("PARAMETER_VALUE_{index}:"+formatFloat(GetParmVal({pid}),"e",0,17));',
         ]
     lines += [
         f"SetVSP3FileName({_quote(model)});",

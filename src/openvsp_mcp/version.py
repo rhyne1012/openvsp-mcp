@@ -5,7 +5,7 @@ from functools import lru_cache
 from importlib.metadata import version
 from pathlib import Path
 
-__version__ = "0.10.0"
+__version__ = "0.11.0"
 
 
 @lru_cache(maxsize=1)

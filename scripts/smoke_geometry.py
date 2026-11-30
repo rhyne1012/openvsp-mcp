@@ -1,4 +1,4 @@
-"""Exercise 0.10 geometry workflows over real stdio; requires OpenVSP 3.55."""
+"""Exercise 0.10 geometry workflows over real stdio; requires OpenVSP 3.55 or later."""
 
 import argparse
 import asyncio

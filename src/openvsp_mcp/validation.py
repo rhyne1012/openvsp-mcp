@@ -43,6 +43,17 @@ VALIDATED_BUILDS = [
         "openvsp_sha256": "ff189b1b2a8f2c0bb15c539de1d051289c8e4674b6cff43aae7e191e52964015",
         "vspaero_sha256": "0c9e59403d1b8e15e4b7b72b4f24dae4908e0621a1411f714c0110c4215e7c00",
     },
+    {
+        "platform": "Ubuntu 24.04 x86_64",
+        "system": "Linux",
+        "machine": "x86_64",
+        "distribution_id": "ubuntu",
+        "distribution_version": "24.04",
+        "openvsp_version": "3.57.1",
+        "vspaero_version": "7.2.2",
+        "openvsp_sha256": "8da1c2e58ce7b4f54af51eb51d6909d4d6074d3bcbd73d6f2fc401e8430759ac",
+        "vspaero_sha256": "7ac021db3505a8da72f3aa15e008f7ba57b323b60631420cb56086623477039f",
+    },
 ]
 
 
