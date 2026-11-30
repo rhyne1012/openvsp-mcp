@@ -58,7 +58,7 @@ still tied to both executable hashes; the `1e-8` tolerance is unchanged.
 CompGeom on six private aircraft models gave the same results in both versions (five
 exactly, one within 4e-16 relative). Those models are not published.
 
-- 297 tests passed with native and CAD options set, none skipped. FreeCAD 1.1.4
+- 299 tests passed with native and CAD options set, none skipped. FreeCAD 1.1.4
   reopened the CAD exports. The suite also passed against 3.55.0.
 - `run_smoke.py`, `batch_smoke.py` and `smoke_geometry.py` passed over MCP stdio with
   `DISPLAY` and `WAYLAND_DISPLAY` unset.
@@ -67,12 +67,15 @@ exactly, one within 4e-16 relative). Those models are not published.
 
 [Compact results](benchmarks/0.11.0-ubuntu-3571.json).
 
-## Known issue (unchanged from 0.10.0)
+## Fixed: precision of small numbers
 
-`geometry_analysis` can reject a valid CompGeom run with "CSV numeric data differs". The
-JSON helper writes numbers with 17 fixed decimals, so quantities near 1e-7 or smaller
-lose digits and no longer match the native CSV. It depends on the model (typically small
-volumes), not on the OpenVSP version; four of the six private models above hit it.
+`geometry_analysis` in 0.10.0 could reject a valid CompGeom run with "CSV numeric data
+differs". Native JSON numbers were written with 17 fixed decimals, so quantities near
+1e-7 or smaller lost digits and no longer matched the native CSV; small values returned by
+`query` and `set_parameters` were rounded the same way. They are now written in scientific
+notation with 17 decimals. The failure depended on the model, not on the OpenVSP version:
+four of the six private models hit it in both versions, and all six now pass in both. The
+CSV comparison tolerance is unchanged.
 
 ## Scope
 

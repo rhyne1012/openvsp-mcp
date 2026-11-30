@@ -23,6 +23,8 @@ and maintainer metadata changes do not replace an installed MCP runtime.
 
 - Enable analysis descriptions for exactly 3.57.1 and add its Ubuntu 24.04 build and
   coefficient baseline. Earlier builds, tolerance, tools and schemas are unchanged.
+- Write native numbers in scientific notation, fixing lost digits and false
+  "CSV numeric data differs" failures for small values.
 - Installing a different package changes its fingerprint: finish or resume existing
   batches with their original runtime. This source update does not switch an active
   runtime, edit client registration, or create a GitHub Release.

@@ -275,3 +275,58 @@ def test_native_selection_mode_union_and_unit_declaration(native_models, tmp_pat
     assert union < sum(component["projected_area"] for component in all_geoms["components"])
     with pytest.raises(NativeOperationError, match="no geometry"):
         geometry_analysis(request(**options, geom_set=4))
+
+
+def test_native_numbers_are_written_with_full_relative_precision():
+    """Fixed notation drops digits of small values, so JSON no longer matches the native CSV."""
+    from openvsp_mcp import query
+
+    assert 'formatFloat(v,"e",0,17)' in query._JSON
+    for source in Path(core.__file__).parent.glob("*.py"):
+        assert ',"",0,17)' not in source.read_text(encoding="utf-8"), source.name
+
+
+def test_native_small_volumes_and_parameters_keep_precision(tmp_path, monkeypatch):
+    """Volumes near 1e-7 were rejected as CSV/JSON differences by fixed-notation output."""
+    binary = os.environ.get("OPENVSP_NATIVE_TEST_BIN")
+    if not binary:
+        pytest.skip("Set OPENVSP_NATIVE_TEST_BIN for native precision tests")
+    monkeypatch.setattr(core, "OPENVSP_BIN", binary)
+    from openvsp_mcp.models import ParameterEditRequest, QueryRequest
+    from openvsp_mcp.query import query_model, set_parameters
+
+    model, script = tmp_path / "tiny.vsp3", tmp_path / "tiny.vspscript"
+    radius = 0.00512345678912345
+    script.write_text(
+        'int main() { ClearVSPModel(); string id=AddGeom("ELLIPSOID");'
+        + "".join(
+            f'SetParmVal(id,"{axis}_Radius","Design",{radius!r});' for axis in ("A", "B", "C")
+        )
+        + f" Update(); WriteVSPFile({core._quote(model)},SET_ALL); return GetNumTotalErrors(); }}"
+    )
+    assert core._run_script(script, tmp_path / "tiny.log", 60) == 0
+    result = geometry_analysis(
+        request(geometry_file=str(model), output_dir=str(tmp_path / "runs"))
+    )
+    with Path(result["raw_results_csv"]).open(encoding="utf-8", newline="") as stream:
+        rows = {row[0]: row[1:] for row in csv.reader(stream) if row}
+    assert 1e-7 < result["summary"]["theoretical_volume"] < 1e-6
+    assert result["summary"]["theoretical_volume"] == float(rows["Total_Theo_Vol"][0])
+
+    def parameters():
+        options = {"kind": "parameters", "geometry_file": str(model), "limit": 200}
+        return query_model(QueryRequest(**options))["parameters"]
+
+    location = next(p for p in parameters() if p["name"] == "X_Rel_Location")
+    value = 1.2345678901234567e-9
+    edited = set_parameters(
+        ParameterEditRequest(
+            geometry_file=str(model),
+            output_dir=str(tmp_path / "runs"),
+            edits=[{"parm_id": location["id"], "value": value}],
+        )
+    )
+    edited = edited if isinstance(edited, dict) else edited.model_dump()
+    assert edited["parameter_values"][location["id"]] == pytest.approx(value, rel=1e-12, abs=0)
+    again = next(p for p in parameters() if p["id"] == location["id"])
+    assert again["value"] == pytest.approx(value, rel=1e-12, abs=0)

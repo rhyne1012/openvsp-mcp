@@ -7,7 +7,8 @@ and resumable batch workflows.
 
 **0.11.0** targets OpenVSP **3.57.1 / VSPAERO 7.2.2** with an audited Ubuntu 24.04
 native build and its own coefficient baseline. Analysis descriptions now support the
-verified 3.57.1 binding. All 18 tools and their schemas are unchanged; the earlier
+verified 3.57.1 binding, and `geometry_analysis` no longer rejects valid models with
+small volumes. All 18 tools and their schemas are unchanged; the earlier
 audited builds stay supported. See the [audit and validation](docs/validation-0.11.md).
 
 **0.10.0** adds native Clone/Flip and model-settings discovery, typed STEP/IGES

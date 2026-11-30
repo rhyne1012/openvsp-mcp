@@ -51,7 +51,7 @@
     "missing": 0
   },
   "tests": {
-    "pytest": 297,
+    "pytest": 299,
     "smokes": [
       "run_smoke.py",
       "batch_smoke.py",
