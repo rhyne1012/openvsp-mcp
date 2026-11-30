@@ -5,6 +5,11 @@ OpenVSP and VSPAERO automation through MCP, Python and REST. It supports model
 discovery and editing, CAD export, geometry measurements, aerodynamic analysis,
 and resumable batch workflows.
 
+**0.11.0** targets OpenVSP **3.57.1 / VSPAERO 7.2.2** with an audited Ubuntu 24.04
+native build and its own coefficient baseline. Analysis descriptions now support the
+verified 3.57.1 binding. All 18 tools and their schemas are unchanged; the earlier
+audited builds stay supported. See the [audit and validation](docs/validation-0.11.md).
+
 **0.10.0** adds native Clone/Flip and model-settings discovery, typed STEP/IGES
 exports, and CompGeom/Projection geometry measurements for OpenVSP **3.55.0**.
 There are now 18 tools: the existing 16 remain, `query` gains additive selectors,
@@ -42,8 +47,9 @@ The [0.5 API audit](docs/api-audit-0.5.md) and existing single-case workflows re
 ## Install
 
 Python 3.10+ and a separate OpenVSP installation are required. The current native
-target is the official **OpenVSP 3.55.0 Ubuntu 24.04 x86_64 / VSPAERO 7.2.2**
-build, including headless local MCP stdio. The official macOS ARM64 3.55.0 build
+target is the official **OpenVSP 3.57.1 Ubuntu 24.04 x86_64 / VSPAERO 7.2.2**
+build, including headless local MCP stdio; see [0.11 validation](docs/validation-0.11.md).
+The 3.55.0 Ubuntu build remains supported. The official macOS ARM64 3.55.0 build
 has its own identity and baseline; see [macOS validation](docs/validation-macos-355.md).
 Historical 0.8.0 validation covers
 3.53.1 on macOS Apple Silicon and Ubuntu 24.04, including Mac-to-Ubuntu SSH stdio.
@@ -258,7 +264,7 @@ checks actual geometry sets, rejects absent/empty/overlapping sets before solvin
 renames a wing, rejects an invalid parameter edit, runs one condition and an
 alpha 0/3 degree sweep. Full responses are saved in `smoke_outputs/smoke_result.json`;
 set `OPENVSP_SMOKE_OUTPUT` to choose a different output directory.
-For 3.55.0 the audited Ubuntu build gives CL 0.239303963962 / CD 0.014654218723;
+For 3.57.1 and 3.55.0 the audited Ubuntu builds give CL 0.239303963962 / CD 0.014654218723;
 the audited Mac build gives CL 0.238537638256 / CD 0.014837771179.
 For 3.53.1 the audited Mac build gives CL 0.233063213237 / CD 0.014829214640;
 the audited Ubuntu build gives CL 0.233695178980 / CD 0.014638773132. Native smoke
@@ -279,7 +285,7 @@ Use `kind: "parameters"` with `geometry_file`; optionally select `geom_id` or
 `parm_ids`, and paginate with `offset`/`limit` (default 100, maximum 200).
 `kind: "capabilities"` lists installed analyses. Listing an analysis does not
 imply that this wrapper supports running it. Analysis input descriptions are
-enabled for the audited 3.53.0, 3.53.1 and 3.55.0 bindings. Older or unknown
+enabled for the audited 3.53.0, 3.53.1, 3.55.0 and 3.57.1 bindings. Older or unknown
 versions omit them without calling that binding; see the [API audit](docs/api-audit-0.9.md).
 
 Call `openvsp.set_parameters` with `geometry_file` and

@@ -8,7 +8,12 @@ from shutil import which
 from .validation import VALIDATED_BUILDS
 
 # Do not call the broken string-return binding on older/unknown builds.
-DOCUMENTED_ANALYSIS_VERSIONS = {"OpenVSP 3.53.0", "OpenVSP 3.53.1", "OpenVSP 3.55.0"}
+DOCUMENTED_ANALYSIS_VERSIONS = {
+    "OpenVSP 3.53.0",
+    "OpenVSP 3.53.1",
+    "OpenVSP 3.55.0",
+    "OpenVSP 3.57.1",
+}
 TESTED_VERSION_PAIRS = {
     (build["openvsp_version"], build["vspaero_version"]) for build in VALIDATED_BUILDS
 }

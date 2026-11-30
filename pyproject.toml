@@ -1,6 +1,6 @@
 [project]
 name = "openvsp-mcp"
-version = "0.10.0"
+version = "0.11.0"
 description = "Domain-neutral MCP helpers for OpenVSP and VSPAero automation"
 authors = [{ name = "OpenVSP MCP Maintainers" }]
 maintainers = [{ name = "Rhyne (rhyne1012)" }]

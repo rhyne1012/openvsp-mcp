@@ -1,0 +1,61 @@
+{
+  "package_version": "0.11.0",
+  "platform": "Ubuntu 24.04 x86_64",
+  "python": "3.12.3",
+  "mcp_sdk": "1.30.0",
+  "openvsp": "3.57.1",
+  "vspaero": "7.2.2",
+  "deb_sha256": "53845765d0c3dfc04c7dc10bb73b13374478385efdc4850a6a1cf9879f488773",
+  "vspscript_sha256": "8da1c2e58ce7b4f54af51eb51d6909d4d6074d3bcbd73d6f2fc401e8430759ac",
+  "vspaero_sha256": "7ac021db3505a8da72f3aa15e008f7ba57b323b60631420cb56086623477039f",
+  "upstream_tag_commit": "db456f703b28991c9fe269a393a297ef12c030aa",
+  "vsp_aero_source_tree_both_tags": "6f34c46e831816df5be1858d82a3bc9e76993b3c",
+  "coefficients": [
+    {
+      "alpha": 3,
+      "ncpu": 4,
+      "CLtot": 0.239303963962,
+      "CDtot": 0.014654218723,
+      "CMytot": 0.06576187074
+    },
+    {
+      "alpha": 3,
+      "ncpu": 4,
+      "CLtot": 0.239303963962,
+      "CDtot": 0.014654218723,
+      "CMytot": 0.06576187074
+    },
+    {
+      "alpha": 0,
+      "ncpu": 4,
+      "CLtot": -0.00979849447,
+      "CDtot": 0.014713219576,
+      "CMytot": 0.060995826547
+    },
+    {
+      "alpha": 3,
+      "ncpu": 1,
+      "CLtot": 0.239303963962,
+      "CDtot": 0.014654218723,
+      "CMytot": 0.06576187074
+    }
+  ],
+  "identical_to_3.55.0": [
+    "vspgeom",
+    "vspaero input (besides paths)",
+    "polar",
+    "CompGeom of five of six private models (sixth within 4e-16 relative)"
+  ],
+  "analysis_descriptions": {
+    "analyses": 22,
+    "missing": 0
+  },
+  "tests": {
+    "pytest": 297,
+    "smokes": [
+      "run_smoke.py",
+      "batch_smoke.py",
+      "smoke_geometry.py"
+    ]
+  }
+}

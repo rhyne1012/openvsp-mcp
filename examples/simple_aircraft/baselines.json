@@ -67,6 +67,21 @@
         "CLtot": 0.238537638256,
         "CDtot": 0.014837771179
       }
+    },
+    {
+      "platform": "Ubuntu 24.04 x86_64",
+      "system": "Linux",
+      "machine": "x86_64",
+      "distribution_id": "ubuntu",
+      "distribution_version": "24.04",
+      "openvsp_version": "3.57.1",
+      "vspaero_version": "7.2.2",
+      "openvsp_sha256": "8da1c2e58ce7b4f54af51eb51d6909d4d6074d3bcbd73d6f2fc401e8430759ac",
+      "vspaero_sha256": "7ac021db3505a8da72f3aa15e008f7ba57b323b60631420cb56086623477039f",
+      "coefficients": {
+        "CLtot": 0.239303963962,
+        "CDtot": 0.014654218723
+      }
     }
   ]
 }

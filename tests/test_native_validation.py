@@ -114,9 +114,11 @@ def test_reported_version_pairs_follow_validated_builds(monkeypatch):
 
 def test_analysis_documentation_binding_keeps_exact_version_guard():
     script = query._script(QueryRequest(kind="analysis"), None, "test")
+    assert 'GetVSPVersion()=="OpenVSP 3.57.1"' in script
     assert 'GetVSPVersion()=="OpenVSP 3.55.0"' in script
     assert 'GetVSPVersion()=="OpenVSP 3.53.1"' in script
     assert 'GetVSPVersion()=="OpenVSP 3.51.3"' not in script
     assert 'GetVSPVersion()=="OpenVSP 3.56.0"' not in script
+    assert 'GetVSPVersion()=="OpenVSP 3.57.0"' not in script
     assert "if(docsAvailable)" in script
     assert 'else result+=",\\"description\\":null"' in script

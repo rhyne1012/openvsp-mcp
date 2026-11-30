@@ -19,6 +19,18 @@ and maintainer metadata changes do not replace an installed MCP runtime.
 
 ---
 
+# OpenVSP 3.57.1 compatibility (0.11.0)
+
+- Enable analysis descriptions for exactly 3.57.1 and add its Ubuntu 24.04 build and
+  coefficient baseline. Earlier builds, tolerance, tools and schemas are unchanged.
+- Installing a different package changes its fingerprint: finish or resume existing
+  batches with their original runtime. This source update does not switch an active
+  runtime, edit client registration, or create a GitHub Release.
+
+See [audit and validation](validation-0.11.md).
+
+---
+
 # OpenVSP 3.55.0 compatibility and MCP health (0.9.0)
 
 - Audit the tagged native API and enable analysis descriptions for exactly 3.55.0.
